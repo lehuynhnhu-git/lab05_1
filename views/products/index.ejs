@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Products</title>
+</head>
+
+<body>
+    <%- include('../partials/header') %>
+        <h1>Products</h1>
+        <a href="/products/new">➕ Add Product</a>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Supplier</th>
+                <th>Actions</th>
+            </tr>
+            <% products.forEach(product => { %>
+                <tr>
+                    <td>
+                        <%= product.name %>
+                    </td>
+                    <td>
+                        <%= product.price %>
+                    </td>
+                    <td>
+                        <%= product.supplierId ? product.supplierId.name : 'N/A' %>
+                    </td>
+                    <td>
+                        <a href="/products/<%= product._id %>/edit">✏️ Edit</a>
+                        <form method="POST" action="/products/<%= product._id %>/delete" style="display:inline">
+                            <button type="submit">🗑️ Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+        </table>
+        <%- include('../partials/footer') %>
+</body>
+
+</html>
